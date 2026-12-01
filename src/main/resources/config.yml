@@ -1,0 +1,63 @@
+# ==========================================================
+#              SKARPETA ŚWIĄTECZNA - CONFIG.YML
+# Kolory: &c, &l itd. oraz hex w formacie &#rrggbb
+# Po zmianach wpisz /skarpeta reload
+# ==========================================================
+
+# Cooldown w sekundach (liczony od momentu użycia). 0 = brak cooldownu
+cooldown-seconds: 30
+
+# Czy skarpeta ma znikać po użyciu (false = wielorazowa)
+consumable: false
+
+# Jak długo (sekundy) działają trafienia ze ślepotą po użyciu skarpety
+duration-seconds: 5
+
+# Regiony WorldGuard, w których skarpeta NIE działa (wielkość liter bez znaczenia).
+# Blokada działa na użytkownika ORAZ na trafionego gracza.
+blocked-regions:
+  - "spawn"
+  - "bezpieczna-strefa"
+  - "non-pvp"
+  - "strefa-bezpieczna"
+  - "safezone"
+
+# true = dodatkowo bierze listę blocked-regions z configu eventówek (skypvp-core)
+use-eventowki-blocked-regions: true
+
+# Efekty, które dostaje gracz używający skarpety (prawy klik)
+# Nazwy efektów jak w Minecraft: strength, blindness, speed, regeneration...
+user-effects:
+  strength:
+    duration-seconds: 5
+    amplifier: 0   # 0 = poziom I, 1 = poziom II
+
+# Efekty dla gracza, którego uderzy użytkownik w czasie działania skarpety
+hit-effects:
+  blindness:
+    duration-seconds: 5
+    amplifier: 0
+
+# Przedmiot
+item:
+  material: "LEATHER_BOOTS"
+  # Wpisz tu ID modelu z paczki zasobów / ItemsAdder (0 = wyłączone)
+  custom-model-data: 1001
+  glow: false
+  name: "&c&lŚwiąteczna &a&lSkarpeta"
+  lore:
+    - "&8✕ &fPo użyciu dostajesz &cSiłę I &f(5s)"
+    - "&8✕ &fKażdy, kogo uderzysz, dostaje &8Ślepotę &f(5s)"
+    - ""
+    - "&8✕ &7Przedmiot jest &awielorazowy"
+
+messages:
+  used: "&8[&a✔&8] &7Użyłeś &c&lŚwiątecznej Skarpety&7!"
+  blocked-region: "&8[&c!&8] &7Użycie tego przedmiotu w tym miejscu jest &czablokowane&7."
+  cooldown: "&8[&6⏱&8] &7Odczekaj jeszcze &e%time%s&7, aby użyć skarpety."
+  given-sender: "&8[&a✔&8] &7Dałeś skarpetę graczowi &f%player%&7."
+  given-target: "&8[&a✔&8] &7Otrzymałeś &c&lŚwiąteczną Skarpetę&7."
+  reloaded: "&8[&a✔&8] &7Konfiguracja skarpety przeładowana."
+  no-permission: "&8[&c!&8] &cBrak uprawnień."
+  player-not-found: "&8[&c!&8] &7Gracz &f%player% &7jest offline."
+  usage: "&8[&c!&8] &7Użycie: &e/skarpeta give [gracz] [ilość] &8| &e/skarpeta reload"
